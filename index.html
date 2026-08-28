@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIEF — Coffee & Brunch, Podgorica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FEFCF9;
+    --bg-soft:#F7F1E7;
+    --panel:#F2EADA;
+    --ink:#241D16;
+    --ink-dim:rgba(36,29,22,0.62);
+    --gold:#A9762F;
+    --gold-deep:#7E5820;
+    --line: rgba(36,29,22,0.12);
+    --line-soft: rgba(36,29,22,0.07);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter', sans-serif; font-size:16px; line-height:1.65;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:600; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  img{display:block; width:100%; height:100%; object-fit:cover;}
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(24px); transition:opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1);}
+  .reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:0s;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:0.1s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:0.2s;}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:0.3s;}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:0.4s;}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:0.5s;}
+
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 32px; transition:all 0.4s ease; border-bottom:1px solid transparent;
+  }
+  nav.scrolled{background:rgba(254,252,249,0.9); backdrop-filter:blur(12px); padding:16px 32px; border-bottom:1px solid var(--line);}
+  .brand{font-family:'Fraunces', serif; font-weight:700; font-size:1.4rem; letter-spacing:0.04em; display:flex; align-items:center; gap:10px;}
+  .brand .dot{width:7px; height:7px; border-radius:50%; background:var(--gold);}
+  .nav-links{display:flex; gap:36px; align-items:center;}
+  .nav-links a{font-size:0.85rem; font-weight:500; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.06em; position:relative; padding:4px 0;}
+  .nav-links a::after{content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold); transition:width 0.3s ease;}
+  .nav-links a:hover{color:var(--ink);} .nav-links a:hover::after{width:100%;}
+  .nav-cta{background:var(--ink); color:var(--bg) !important; padding:10px 22px; font-size:0.8rem; font-weight:600; border:1px solid var(--ink); text-transform:uppercase; letter-spacing:0.05em;}
+  .nav-cta:hover{background:transparent; color:var(--ink) !important;}
+  .nav-cta::after{display:none;}
+
+  .cup-progress{position:fixed; right:26px; top:50%; transform:translateY(-50%); z-index:90; display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .cup-progress svg{width:32px; height:42px;}
+  .cup-fill{transform-origin:bottom; transform:scaleY(0); transition:transform 0.1s linear;}
+  .cup-progress .pct{font-size:0.62rem; color:var(--ink-dim); letter-spacing:0.05em;}
+  @media (max-width:900px){.cup-progress{display:none;}}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100vh; position:relative; display:flex; align-items:center; overflow:hidden; padding:140px 32px 80px;}
+  .hero-bg{position:absolute; inset:-10%; z-index:0; will-change:transform;
+    background: radial-gradient(ellipse at 75% 20%, rgba(169,118,47,0.10), transparent 55%), var(--bg);}
+  .hero-content{position:relative; z-index:2; max-width:1180px; margin:0 auto; width:100%; display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center;}
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:0.76rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:24px;}
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--gold);}
+  .hero h1{font-size:clamp(2.6rem, 5vw, 4.4rem); line-height:1.02; font-weight:600; color:var(--ink);}
+  .hero h1 em{font-style:italic; font-weight:450; color:var(--gold);}
+  .hero p.lede{font-size:1.12rem; color:var(--ink-dim); max-width:460px; margin:26px 0 38px;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:46px;}
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:15px 28px; font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; border:1px solid var(--ink); cursor:pointer; transition:all 0.3s ease;}
+  .btn-solid{background:var(--ink); color:var(--bg);}
+  .btn-solid:hover{background:var(--gold); border-color:var(--gold); color:var(--bg);}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--ink); background:var(--ink); color:var(--bg);}
+  .hero-meta{display:flex; gap:30px; flex-wrap:wrap;}
+  .hero-meta .item{display:flex; flex-direction:column; gap:3px;}
+  .hero-meta .num{font-family:'Fraunces',serif; font-size:1.5rem; color:var(--gold);}
+  .hero-meta .lab{font-size:0.72rem; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.07em;}
+
+  .photo-frame{position:relative; overflow:hidden; border:1px solid var(--line); background:var(--panel);}
+  .photo-frame .fallback{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--ink-dim); background:linear-gradient(155deg, var(--panel), var(--bg-soft));}
+  .photo-frame img{position:relative; z-index:1;}
+  .hero-frame{aspect-ratio:4/5;}
+  .hero-frame .corner{position:absolute; z-index:2; width:22px; height:22px; border:1px solid var(--gold);}
+  .hero-frame .corner.tl{top:10px; left:10px; border-right:none; border-bottom:none;}
+  .hero-frame .corner.br{bottom:10px; right:10px; border-left:none; border-top:none;}
+
+  .scroll-cue{position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:0.66rem; color:var(--ink-dim); letter-spacing:0.12em; text-transform:uppercase;}
+  .scroll-cue .line{width:1px; height:34px; background:linear-gradient(var(--gold), transparent); animation:cue 1.8s ease-in-out infinite;}
+  @keyframes cue{0%{transform:scaleY(0.3); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0.3); transform-origin:bottom;}}
+
+  .marquee-strip{background:var(--ink); color:var(--bg); overflow:hidden; padding:15px 0;}
+  .marquee-track{display:flex; width:max-content; animation:scroll-left 28s linear infinite;}
+  .marquee-track span{font-family:'JetBrains Mono',monospace; font-size:0.82rem; font-weight:500; letter-spacing:0.05em; padding:0 26px; white-space:nowrap; display:flex; align-items:center; color:var(--bg);}
+  .marquee-track span::after{content:'◆'; margin-left:26px; font-size:0.6rem; color:var(--gold);}
+  @keyframes scroll-left{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  section{padding:130px 0; position:relative;}
+  .section-head{max-width:620px; margin-bottom:64px;}
+  .kicker{font-family:'JetBrains Mono',monospace; font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; display:block;}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.9rem); line-height:1.08;}
+  .section-head p{color:var(--ink-dim); font-size:1.05rem; margin-top:18px; max-width:520px;}
+
+  /* ---------- parallax gallery ---------- */
+  .gallery{padding:0; background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .gallery-intro{padding:100px 0 50px; text-align:center;}
+  .gallery-rows{display:flex; flex-direction:column; gap:18px; padding-bottom:100px;}
+  .g-row{display:flex; gap:18px; width:max-content; will-change:transform;}
+  .g-card{width:280px; height:340px; flex-shrink:0; position:relative; overflow:hidden; border:1px solid var(--line); background:var(--panel);}
+  .g-card .lab{position:absolute; bottom:0; left:0; right:0; z-index:2; padding:16px 18px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#fff; letter-spacing:0.04em; text-transform:uppercase; background:linear-gradient(to top, rgba(0,0,0,0.55), transparent);}
+  .g-row.row2{margin-left:-140px;}
+
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;}
+  .about-frame{aspect-ratio:4/5;}
+  .about-copy p{font-size:1.06rem; color:var(--ink-dim); margin-bottom:20px; max-width:480px;}
+  .about-tags{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px;}
+  .tag{font-family:'JetBrains Mono',monospace; font-size:0.72rem; padding:9px 16px; border:1px solid var(--gold); color:var(--gold-deep); text-transform:uppercase; letter-spacing:0.05em;}
+
+  .menu-tabs{display:flex; gap:10px; margin-bottom:44px; flex-wrap:wrap;}
+  .menu-tab{font-family:'JetBrains Mono',monospace; font-size:0.8rem; padding:11px 22px; border:1px solid var(--line); background:transparent; cursor:pointer; color:var(--ink-dim); transition:all 0.25s ease; text-transform:uppercase; letter-spacing:0.04em;}
+  .menu-tab.active{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .menu-panel{display:none;} .menu-panel.active{display:block;}
+  .menu-row{display:flex; align-items:baseline; gap:14px; padding:22px 0; border-bottom:1px solid var(--line-soft);}
+  .menu-row:first-child{border-top:1px solid var(--line-soft);}
+  .menu-name{font-family:'Fraunces',serif; font-weight:500; font-size:1.2rem; white-space:nowrap;}
+  .menu-leader{flex:1; border-bottom:1px dotted var(--line); transform:translateY(-6px);}
+  .menu-price{font-family:'JetBrains Mono',monospace; font-size:1rem; color:var(--gold-deep); white-space:nowrap;}
+  .menu-desc{width:100%; font-size:0.92rem; color:var(--ink-dim); margin-top:-10px; padding-bottom:4px;}
+
+  .stars{color:var(--gold); letter-spacing:2px; font-size:0.95rem; margin-bottom:16px;}
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);}
+  .review-card{background:var(--bg); padding:38px 30px;}
+  .review-card p{font-family:'Fraunces',serif; font-style:italic; font-size:1.12rem; line-height:1.5; margin-bottom:22px;}
+  .review-who{display:flex; align-items:center; gap:12px;}
+  .review-avatar{width:36px; height:36px; border-radius:50%; background:var(--panel); border:1px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:600; font-size:0.9rem; color:var(--gold-deep);}
+  .review-name{font-size:0.88rem; font-weight:600;}
+  .review-sub{font-size:0.78rem; color:var(--ink-dim);}
+  @media (max-width:800px){.review-grid{grid-template-columns:1fr;}}
+
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px;}
+  .hours-table{width:100%; border-collapse:collapse; margin-top:28px;}
+  .hours-table tr{border-bottom:1px solid var(--line);}
+  .hours-table td{padding:14px 0; font-size:0.95rem;}
+  .hours-table td:first-child{color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.04em; font-size:0.76rem; font-family:'JetBrains Mono',monospace;}
+  .hours-table td:last-child{text-align:right; font-family:'JetBrains Mono',monospace;}
+  .hours-table tr.today td{color:var(--gold-deep); font-weight:600;}
+  .map-card{position:relative; border:1px solid var(--ink); background:var(--panel); padding:44px; display:flex; flex-direction:column; justify-content:space-between; min-height:340px;}
+  .addr{font-family:'Fraunces',serif; font-size:1.4rem; margin:22px 0 6px;}
+  .addr-sub{color:var(--ink-dim); font-size:0.9rem; margin-bottom:28px;}
+
+  footer{background:var(--ink); color:var(--bg); padding:70px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:50px; padding-bottom:50px; border-bottom:1px solid rgba(254,252,249,0.15);}
+  footer .brand{color:var(--bg);}
+  .footer-col h4{font-family:'JetBrains Mono',monospace; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:18px; font-weight:500; color:rgba(254,252,249,0.55);}
+  .footer-col a, .footer-col p{display:block; font-size:0.92rem; margin-bottom:10px; color:rgba(254,252,249,0.85);}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; font-size:0.8rem; color:rgba(254,252,249,0.45); flex-wrap:wrap; gap:10px;}
+
+  @media (max-width:900px){
+    .hero-content{grid-template-columns:1fr;}
+    .hero-frame{order:-1; max-width:260px; margin:0 auto;}
+    .about-grid, .visit-grid{grid-template-columns:1fr; gap:40px;}
+    .footer-grid{grid-template-columns:1fr; gap:30px;}
+    .nav-links{display:none;}
+    .review-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cup-progress" aria-hidden="true">
+  <svg viewBox="0 0 34 44">
+    <defs><clipPath id="cupClip"><path d="M4 4 H26 L23 34 Q23 40 15 40 Q7 40 7 34 Z"/></clipPath></defs>
+    <path d="M4 4 H26 L23 34 Q23 40 15 40 Q7 40 7 34 Z" fill="none" stroke="#A9762F" stroke-width="1.4"/>
+    <rect class="cup-fill" id="cupFill" x="4" y="4" width="24" height="36" fill="#A9762F" clip-path="url(#cupClip)"/>
+    <path d="M26 10 Q33 10 33 17 Q33 24 26 23" fill="none" stroke="#A9762F" stroke-width="1.4"/>
+  </svg>
+  <span class="pct mono" id="cupPct">0%</span>
+</div>
+
+<nav id="nav">
+  <div class="brand"><span class="dot"></span>BRIEF</div>
+  <div class="nav-links">
+    <a href="#gallery">Gallery</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a class="nav-cta" href="https://www.google.com/maps/dir/?api=1&destination=9%2F1+Filipa+Bajkovi%C4%87a%2C+Podgorica%2C+Montenegro" target="_blank" rel="noopener">Directions</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-content">
+    <div>
+      <div class="eyebrow reveal">Filipa Bajkovića 9/1, Podgorica</div>
+      <h1 class="reveal">Quality coffee.<br><em>Considered</em> brunch.</h1>
+      <p class="lede reveal">Specialty coffee, cold-pressed juices, and breakfast built fresh to order — croissants, ciabatta, and brunch plates in a room made for lingering.</p>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-solid" href="#menu">View the Menu</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=9%2F1+Filipa+Bajkovi%C4%87a%2C+Podgorica%2C+Montenegro" target="_blank" rel="noopener">Reserve a Table</a>
+      </div>
+      <div class="hero-meta reveal">
+        <div class="item"><span class="num">4.3 ★</span><span class="lab">Tripadvisor</span></div>
+        <div class="item"><span class="num">€10–15</span><span class="lab">per person</span></div>
+        <div class="item"><span class="num">Daily</span><span class="lab">breakfast to midnight</span></div>
+      </div>
+    </div>
+    <div class="photo-frame hero-frame reveal">
+      <span class="corner tl"></span><span class="corner br"></span>
+      <div class="fallback">HERO PHOTO</div>
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Latte art coffee" loading="lazy" onerror="this.style.display='none'">
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee">
+    <span>SPECIALTY COFFEE</span><span>COLD-PRESSED JUICE</span><span>FRESH BRUNCH DAILY</span><span>PODGORICA, OLD TOWN</span>
+    <span>SPECIALTY COFFEE</span><span>COLD-PRESSED JUICE</span><span>FRESH BRUNCH DAILY</span><span>PODGORICA, OLD TOWN</span>
+    <span>SPECIALTY COFFEE</span><span>COLD-PRESSED JUICE</span><span>FRESH BRUNCH DAILY</span><span>PODGORICA, OLD TOWN</span>
+  </div>
+</div>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-intro wrap">
+    <span class="kicker reveal">The Room, In Motion</span>
+    <h2 class="reveal">Scroll — the gallery moves with you.</h2>
+    <p class="reveal" style="color:var(--ink-dim); margin-top:16px; max-width:520px; margin-left:auto; margin-right:auto;">Two rows drift in opposite directions as you scroll. These are representative photos — swap them for real shots of your room and plates whenever you have them.</p>
+  </div>
+  <div class="gallery-rows">
+    <div class="g-row row1" id="row1">
+      <div class="photo-frame g-card"><div class="fallback">Espresso Bar</div><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Espresso Bar</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Latte Art</div><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Latte Art</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Window Seats</div><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Roasted Beans</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Brunch Plate</div><img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Brunch Plate</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Pastry Case</div><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Pastry Case</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Courtyard</div><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Fresh Croissant</span></div>
+    </div>
+    <div class="g-row row2" id="row2">
+      <div class="photo-frame g-card"><div class="fallback">Cold Brew</div><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Cold Brew</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Counter Detail</div><img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Counter Detail</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Croissant</div><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Fresh Bakes</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Interior Wide</div><img src="https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Interior</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Signature Cup</div><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Signature Cup</span></div>
+      <div class="photo-frame g-card"><div class="fallback">Evening Light</div><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=600&q=75" loading="lazy" onerror="this.style.display='none'"><span class="lab">Brunch Spread</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="photo-frame about-frame reveal">
+      <div class="fallback">Counter / Barista Photo</div>
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" loading="lazy" onerror="this.style.display='none'">
+    </div>
+    <div class="about-copy">
+      <span class="kicker reveal">The Idea</span>
+      <h2 class="reveal" style="font-size:clamp(2rem,3.6vw,2.7rem); margin-bottom:24px;">A modern coffee & brunch spot, built for slow mornings.</h2>
+      <p class="reveal">BRIEF was created for people who appreciate quality coffee and fresh food in a relaxed room. The menu pairs specialty coffee with breakfasts made to order — croissants, ciabatta sandwiches, and light dishes, alongside cold-pressed juices.</p>
+      <p class="reveal">Whether it's a quick espresso on the way to work or a long brunch with friends, the room is built to be comfortable at any hour, open into the night.</p>
+      <div class="about-tags reveal">
+        <span class="tag">Dine-in</span>
+        <span class="tag">Takeout</span>
+        <span class="tag">No-contact delivery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">A Taste of the Menu</span>
+      <h2>Specialty coffee,<br>brunch made to order.</h2>
+      <p>A short selection built around the real menu style — swap in your exact dishes and prices.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-tab="coffee">Coffee & Juice</button>
+      <button class="menu-tab" data-tab="brunch">Brunch</button>
+      <button class="menu-tab" data-tab="light">Ciabatta & Light</button>
+    </div>
+    <div class="menu-panel active" id="panel-coffee">
+      <div class="reveal-stagger">
+        <div class="menu-row"><span class="menu-name">Espresso</span><span class="menu-leader"></span><span class="menu-price">€1.80</span></div>
+        <div class="menu-row"><span class="menu-name">Flat White</span><span class="menu-leader"></span><span class="menu-price">€2.60</span></div>
+        <div class="menu-row"><span class="menu-name">Specialty Filter</span><span class="menu-leader"></span><span class="menu-price">€2.80</span></div>
+        <div class="menu-row"><span class="menu-name">Cold-Pressed Juice</span><span class="menu-leader"></span><span class="menu-price">€3.90</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" id="panel-brunch">
+      <div class="reveal-stagger">
+        <div class="menu-row"><span class="menu-name">Eggs, Your Way</span><span class="menu-leader"></span><span class="menu-price">€8.50</span></div>
+        <div class="menu-desc">Two eggs, sourdough, seasonal sides.</div>
+        <div class="menu-row"><span class="menu-name">Avocado on Toast</span><span class="menu-leader"></span><span class="menu-price">€7.90</span></div>
+        <div class="menu-row"><span class="menu-name">Weekend Brunch Board</span><span class="menu-leader"></span><span class="menu-price">€12.50</span></div>
+      </div>
+    </div>
+    <div class="menu-panel" id="panel-light">
+      <div class="reveal-stagger">
+        <div class="menu-row"><span class="menu-name">Ciabatta, Prosciutto & Rocket</span><span class="menu-leader"></span><span class="menu-price">€6.90</span></div>
+        <div class="menu-row"><span class="menu-name">Butter Croissant</span><span class="menu-leader"></span><span class="menu-price">€2.20</span></div>
+        <div class="menu-row"><span class="menu-name">Seasonal Salad</span><span class="menu-leader"></span><span class="menu-price">€6.50</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Guest Reviews</span>
+      <h2>What people say after they visit.</h2>
+      <p>Sample quotes — replace with real reviews from Google or Tripadvisor.</p>
+    </div>
+    <div class="review-grid reveal-stagger">
+      <div class="review-card"><div class="stars">★★★★★</div><p>"Lovely ambiance and genuinely healthy, tasty food."</p><div class="review-who"><div class="review-avatar">M</div><div><div class="review-name">M.</div><div class="review-sub">Visitor</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★☆</div><p>"Great avocado toast, good coffee, English menu made it easy."</p><div class="review-who"><div class="review-avatar">A</div><div><div class="review-name">A.</div><div class="review-sub">Traveler</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p>"A comfortable spot to enjoy good food and great coffee, any time of day."</p><div class="review-who"><div class="review-avatar">S</div><div><div class="review-name">S.</div><div class="review-sub">Regular</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="kicker reveal">Hours</span>
+      <h2 class="reveal">Open every day.</h2>
+      <table class="hours-table reveal">
+        <tr class="today"><td>Today</td><td>08:00 – 00:00</td></tr>
+        <tr><td>Mon – Thu</td><td>08:00 – 00:00</td></tr>
+        <tr><td>Fri – Sat</td><td>08:00 – 01:00</td></tr>
+        <tr><td>Sunday</td><td>09:00 – 00:00</td></tr>
+      </table>
+    </div>
+    <div class="map-card reveal">
+      <div>
+        <div class="addr">9/1 Filipa Bajkovića</div>
+        <div class="addr-sub">Podgorica, Montenegro</div>
+      </div>
+      <a class="btn btn-solid" style="align-self:flex-start;" href="https://www.google.com/maps/dir/?api=1&destination=9%2F1+Filipa+Bajkovi%C4%87a%2C+Podgorica%2C+Montenegro" target="_blank" rel="noopener">Get Directions →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="brand" style="margin-bottom:16px;"><span class="dot"></span>BRIEF</div><p style="max-width:280px; color:rgba(254,252,249,0.75);">Coffee & brunch on Filipa Bajkovića. Specialty coffee, fresh food, relaxed atmosphere.</p></div>
+      <div class="footer-col"><h4>Visit</h4><a href="#menu">Menu</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="https://www.google.com/maps/dir/?api=1&destination=9%2F1+Filipa+Bajkovi%C4%87a%2C+Podgorica%2C+Montenegro" target="_blank" rel="noopener">Directions</a></div>
+      <div class="footer-col"><h4>Contact</h4><p>9/1 Filipa Bajkovića<br>Podgorica, Montenegro</p><p>Open daily · closes midnight</p></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 BRIEF Coffee & Brunch.</span><span>Dine-in · Takeout · No-contact delivery</span></div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const cupFill = document.getElementById('cupFill');
+  const cupPct = document.getElementById('cupPct');
+  const heroBg = document.getElementById('heroBg');
+  const row1 = document.getElementById('row1');
+  const row2 = document.getElementById('row2');
+
+  function onScroll(){
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+
+    const h = document.documentElement;
+    const height = (h.scrollHeight - h.clientHeight) || 1;
+    const pct = Math.min(1, Math.max(0, y / height));
+    cupFill.style.transform = 'scaleY(' + pct.toFixed(3) + ')';
+    cupPct.textContent = Math.round(pct * 100) + '%';
+
+    heroBg.style.transform = 'translateY(' + (y * 0.18) + 'px)';
+
+    const galleryEl = document.getElementById('gallery');
+    const rect = galleryEl.getBoundingClientRect();
+    const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+    const shift = (progress - 0.5) * 500;
+    row1.style.transform = 'translateX(' + (-shift) + 'px)';
+    row2.style.transform = 'translateX(' + (shift) + 'px)';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => observer.observe(el));
+
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = { coffee: document.getElementById('panel-coffee'), brunch: document.getElementById('panel-brunch'), light: document.getElementById('panel-light') };
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      Object.values(panels).forEach(p => p.classList.remove('active'));
+      const target = panels[tab.dataset.tab];
+      target.classList.add('active');
+      const staggerEl = target.querySelector('.reveal-stagger');
+      if(staggerEl){ staggerEl.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => staggerEl.classList.add('in'))); }
+    });
+  });
+</script>
+</body>
+</html>
